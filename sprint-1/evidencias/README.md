@@ -1,85 +1,114 @@
 # Sprint 1: Aprovisionamiento de Infraestructura y Red — Grupo g04b
 
 * **Integrantes:** Julian Andrés Cruz Garcia y Laura Caicedo
+* **Código de verificación Sprint 1:** `YD04-N3XL` (`~/codigo_sprint1.txt` en ambas VMs)
 * **Video de sustentación (3 minutos):** [Ver video del Sprint 1](https://www.youtube.com/watch?v=tl9oUJqlMDw)
 
 [![Sistemas Operativos - Sprint 1 | Grupo g04b](https://img.youtube.com/vi/tl9oUJqlMDw/0.jpg)](https://www.youtube.com/watch?v=tl9oUJqlMDw)
 
 ---
 
-## Punto 1: Máquina Virtual `g04b-consola` — Particionamiento y Montaje
-Verificación de la estructura de discos, particiones activas, puntos de montaje y configuración persistente en `/etc/fstab` (`192.168.56.10`):
+## Resumen de Infraestructura
 
-    lsblk
-    df -h
-    cat /etc/fstab
+| VM | Sistema Operativo | Gestor / FS | Usuario | Interfaz NAT (`enp0s3`) | Interfaz Solo-Anfitrión (`enp0s8`) | Disco |
+|---|---|---|---|---|---|---|
+| `g04b-consola` | AlmaLinux 9.9 (Chartreuse Bobcat) Minimal | `dnf` / XFS | `julian` | `10.0.2.15/24` (DHCP) | `192.168.56.101/24` | 25 GB |
+| `g04b-grafica` | Debian GNU/Linux 13 (Trixie) + GNOME | `apt` / EXT4 | `juliancruz` | `10.0.2.15/24` (DHCP) | `192.168.56.20/24` | 30 GB |
+
+---
+
+## Punto 1: `g04b-consola` (AlmaLinux 9.9) — Particionamiento, Montaje y Justificación Técnica
+
+Configuración de almacenamiento en disco de 25 GB (`/dev/sda`) con sistema de archivos XFS y montaje persistente por UUID en `/etc/fstab`:
+
+| Dispositivo | Punto de montaje | Sistema de archivos | Tamaño | Justificación técnica |
+|---|---|---|---|---|
+| `/dev/sda1` | `/` | `xfs` | 11 GB | Aloja el sistema operativo base AlmaLinux 9.9 Minimal, utilidades del sistema, binarios y futuros paquetes de servidor con holgura para actualizaciones de seguridad. |
+| `/dev/sda2` | `/var` | `xfs` | 10 GB | Espacio dedicado para logs, cachés de `dnf` y, especialmente, el almacenamiento de imágenes, capas y volúmenes de contenedores (Docker Engine / Minikube) requeridos en los Sprints 2 y 3, evitando saturar la raíz `/`. |
+| `/dev/sda5` | `/home` | `xfs` | 3 GB | Aísla los archivos personales, scripts Bash, repositorios y archivos de trabajo del usuario `julian` frente al sistema operativo. |
+| `/dev/sda3` | `swap` | `swap` | 1 GB | Área de intercambio que proporciona respaldo de memoria virtual ante picos de consumo en la VM de consola sin entorno gráfico. |
+
+Comandos de verificación ejecutados en `g04b-consola`:
+
+```bash
+echo "YD04-N3XL" > ~/codigo_sprint1.txt
+date && cat ~/codigo_sprint1.txt && lsblk && df -h && cat /etc/fstab
+```
 
 ![Particiones g04b-consola](./captura-01-particiones-consola.png)
 
 ---
 
-## Punto 2: Máquina Virtual `g04b-consola` — Instalación de Herramientas Base
-Actualización de repositorios, instalación de paquetes requeridos (`make`, `rsync`, `curl`, `git`, `wget`, `openssh-server`), asignación de permisos administrativos (`sudo`) y verificación de versiones:
+## Punto 2: `g04b-consola` (AlmaLinux 9.9) — Herramientas Base con `dnf`
 
-    apt update
-    apt install -y make rsync curl git wget openssh-server sudo
-    usermod -aG sudo juliancruz
-    make --version | head -n 1
-    rsync --version | head -n 1
-    curl --version | head -n 1
-    git --version
-    wget --version | head -n 1
+Instalación y verificación de versiones de las utilidades base mediante el gestor de paquetes `dnf` de AlmaLinux 9.9 (además del servicio `openssh-server` habilitado):
+
+```bash
+sudo dnf install -y make rsync curl git wget
+date && make --version | head -n 1 && rsync --version | head -n 1 && curl --version | head -n 1 && git --version && wget --version | head -n 1
+date && ip a
+```
+
+Versiones verificadas en `g04b-consola`:
+* `GNU Make 4.3`
+* `rsync  version 3.2.7  protocol version 31`
+* `curl 7.76.1 (x86_64-redhat-linux-gnu)`
+* `git version 2.52.1`
+* `GNU Wget 1.21.1`
 
 ![Herramientas g04b-consola](./captura-02-herramientas-consola.png)
 
 ---
 
-## Punto 3: Máquina Virtual `g04b-grafica` — Particionamiento de Disco (30 GB)
-Inspección de la tabla de particiones del disco virtual de 30 GB y uso del sistema de archivos en `g04b-grafica`:
+## Punto 3: `g04b-grafica` (Debian 13) — Particionamiento, `/etc/fstab`, Red y Herramientas
 
-    lsblk -f
-    df -h
+En la máquina virtual gráfica `g04b-grafica` (Debian 13 "Trixie" con GNOME, usuario `juliancruz`) se configuró un disco de 30 GB (`/dev/sda`) con sistema de archivos `ext4`:
 
-![Particiones g04b-grafica](./captura-03-particiones-grafica.png)
+| Dispositivo | Punto de montaje | Sistema de archivos | Tamaño | Justificación técnica |
+|---|---|---|---|---|
+| `/dev/sda1` | `/` | `ext4` | 11,2 GB | Contiene el sistema base Debian 13 y el entorno de escritorio GNOME junto con las herramientas de administración. |
+| `/dev/sda4` | `/var` | `ext4` | 9,5 GB | Separa registros del sistema (`systemd-journald`), cachés de `apt` y datos variables de servicios para proteger `/` de llenado accidental. |
+| `/dev/sda3` | `/home` | `ext4` | 7,5 GB | Brinda espacio suficiente para el perfil gráfico, navegador, capturas y archivos de trabajo del usuario `juliancruz`. |
+| `/dev/sda2` | `swap` | `swap` | 1,9 GB | Memoria de intercambio dimensionada para soportar el entorno gráfico GNOME y sesiones de trabajo simultáneas. |
 
----
+Configuración de hostname, archivo de verificación, herramientas base (`apt`: `make 4.4.1`, `rsync 3.5.0`, `curl 8.14.1`, `git 2.47.3`, `wget 1.25.0`, `openssh-server`) y validación de `/etc/fstab` y red (`enp0s8` con IP `192.168.56.20/24`):
 
-## Punto 4: Máquina Virtual `g04b-grafica` — Entorno Gráfico GNOME y Herramientas
-Instalación de herramientas de desarrollo y verificación del entorno gráfico GNOME junto con las utilidades instaladas en `g04b-grafica`:
+```bash
+sudo hostnamectl set-hostname g04b-grafica
+echo "YD04-N3XL" > ~/codigo_sprint1.txt
+date && hostname && cat ~/codigo_sprint1.txt && cat /etc/fstab && ip a
+```
 
-    sudo apt update
-    sudo apt install -y make rsync curl git wget openssh-server
-    make --version | head -n 1
-    rsync --version | head -n 1
-    curl --version | head -n 1
-    git --version
-    wget --version | head -n 1
-
-![GNOME y herramientas g04b-grafica](./captura-04-gnome-herramientas.png)
+![fstab y red g04b-grafica](./captura-03-particiones-grafica.png)
 
 ---
 
-## Punto 5: Configuración de Red Interna (`192.168.56.0/24`) y Acceso Remoto SSH
-Configuración de direcciones IP estáticas en la interfaz de red interna (`enp0s8`) de ambas máquinas virtuales y validación de conectividad mediante `ping` y conexión remota `ssh`:
+## Punto 4: Red Solo-Anfitrión (`192.168.56.0/24`) — Ping Cruzado y SSH
 
-* **En `g04b-consola` (`/etc/network/interfaces`):**
+Validación de comunicación bidireccional por la red Solo-Anfitrión de VirtualBox (`192.168.56.0/24`) y acceso remoto por SSH entre ambas máquinas virtuales:
 
-      sudo nano /etc/network/interfaces
-      # auto enp0s8
-      # iface enp0s8 inet static
-      #     address 192.168.56.10/24
-      sudo ifup enp0s8
-      ip a show enp0s8
+* **Desde `g04b-grafica` (`192.168.56.20`) hacia `g04b-consola` (`192.168.56.101`):**
 
-* **En `g04b-grafica` (`nmcli`):**
+```bash
+date && ping -c 4 192.168.56.101
+ssh julian@192.168.56.101
+```
 
-      sudo nmcli connection modify "Conexión cableada 2" ipv4.addresses 192.168.56.20/24 ipv4.method manual
-      sudo nmcli connection up "Conexión cableada 2"
-      ip a show enp0s8
+* **Desde `g04b-consola` (`192.168.56.101`) hacia `g04b-grafica` (`192.168.56.20`):**
 
-* **Prueba de conectividad y sesión SSH desde `g04b-grafica` hacia `g04b-consola`:**
+```bash
+date && ping -c 4 192.168.56.20
+ssh juliancruz@192.168.56.20
+```
 
-      ping -c 4 192.168.56.10
-      ssh juliancruz@192.168.56.10
+Ambas pruebas completaron con `4 packets transmitted, 4 received, 0% packet loss`.
 
-![Ping y SSH](./captura-05-ping-ssh.png)
+![Ping cruzado y SSH](./captura-04-gnome-herramientas.png)
+
+---
+
+## Punto 5: Instantáneas `instalacion-limpia` en VirtualBox
+
+Registro de las instantáneas base (`instalacion-limpia`) tomadas en VirtualBox para `g04b-consola` y `g04b-grafica` tras validar red, almacenamiento, SSH y herramientas base:
+
+![Instantáneas instalacion-limpia](./captura-05-ping-ssh.png)

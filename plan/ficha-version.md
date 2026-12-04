@@ -4,7 +4,7 @@
 
 | Pregunta | Respuesta | Enlace de verificación |
 |---|---|---|
-| Versión elegida y fecha de lanzamiento | Debian 12 "Bookworm" (o Debian 13 "Trixie" estable vigente; verificar en sitio oficial al descargar ISO) | https://www.debian.org/releases/ |
+| Versión elegida y fecha de lanzamiento | Debian 13 "Trixie" (estable vigente instalado en la VM gráfica) | https://www.debian.org/releases/ |
 | Hasta cuándo recibe actualizaciones de seguridad | Soporte estándar de 3 años + soporte LTS hasta 5 años desde su lanzamiento | https://www.debian.org/security/ |
 | Requisitos de hardware y funcionamiento en VirtualBox | Mínimo 2 GB de RAM (2 a 4 GB recomendados para entorno gráfico), 25 GB de disco y 2 CPU en VirtualBox 7.x | https://www.debian.org/releases/stable/amd64/ch03s04.es.html |
 | Particionado manual en el instalador | Sí, mediante el instalador gráfico/texto en la opción «Manual» (permite crear `/`, `swap` y `/home`) | https://www.debian.org/doc/ |
@@ -15,7 +15,7 @@
 
 | Pregunta | Respuesta | Enlace de verificación |
 |---|---|---|
-| Versión elegida y fecha de lanzamiento | AlmaLinux OS 9.x (compatible binariamente con RHEL 9) | https://wiki.almalinux.org/release-notes/ |
+| Versión elegida y fecha de lanzamiento | AlmaLinux OS 9.9 "Chartreuse Bobcat" (compatible binariamente con RHEL 9) | https://wiki.almalinux.org/release-notes/ |
 | Hasta cuándo recibe actualizaciones de seguridad | Soporte activo hasta mayo de 2027 y soporte de seguridad hasta mayo de 2032 | https://wiki.almalinux.org/FAQ.html |
 | Requisitos de hardware y funcionamiento en VirtualBox | 2 GB de RAM en Sprint 1-2 (3 GB en Sprint 3 para Minikube), 25 GB de disco (`/`, `swap`, `/home`, `/var` de 10 GB) y 2 CPU | https://wiki.almalinux.org/documentation/installation-guide.html |
 | Particionado manual en el instalador | Sí, el instalador Anaconda permite almacenamiento personalizado («Custom») | https://wiki.almalinux.org/documentation/installation-guide.html |
