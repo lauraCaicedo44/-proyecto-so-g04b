@@ -115,6 +115,30 @@ Registro de las instantáneas base (`instalacion-limpia`) tomadas en VirtualBox 
 
 ---
 
+## Punto 6: `g04b-consola` — Código de Verificación (`YD04-N3XL`) y Red (`ip a`)
+
+Evidencia adicional en `g04b-consola` (AlmaLinux 9.9) mostrando el contenido de `~/codigo_sprint1.txt` (`YD04-N3XL`) junto con la salida de `date && ip a` (`enp0s3` en `10.0.2.15/24` y `enp0s8` en `192.168.56.101/24`):
+
+```bash
+date && cat ~/codigo_sprint1.txt && ip a
+```
+
+![Código YD04-N3XL y red g04b-consola](./captura-06-consola-codigo-red.png)
+
+---
+
+## Punto 7: `g04b-grafica` — Código de Verificación (`YD04-N3XL`)
+
+Evidencia adicional en `g04b-grafica` (Debian 13) confirmando el hostname `g04b-grafica` y el archivo `~/codigo_sprint1.txt` con el código `YD04-N3XL`:
+
+```bash
+date && hostname && cat ~/codigo_sprint1.txt
+```
+
+![Código YD04-N3XL g04b-grafica](./captura-07-grafica-codigo.png)
+
+---
+
 ## Ficha de Entrega y Verificación de Evidencias
 
 | Punto | Archivo de evidencia | VM / Alcance | Estado |
@@ -124,3 +148,5 @@ Registro de las instantáneas base (`instalacion-limpia`) tomadas en VirtualBox 
 | 3 | `captura-03-grafica-fstab-red.png` | `g04b-grafica` (`hostname`, `/etc/fstab`, `ip a` y `codigo_sprint1.txt`) | Verificado |
 | 4 | `captura-04-ping-cruzado-ssh.png` | Conectividad cruzada `ping -c 4` y SSH (`192.168.56.101` <-> `192.168.56.20`) | Verificado |
 | 5 | `captura-05-instantaneas-instalacion-limpia.png` | Instantáneas `instalacion-limpia` en VirtualBox (`g04b-consola` y `g04b-grafica`) | Verificado |
+| 6 | `captura-06-consola-codigo-red.png` | `g04b-consola` (código `YD04-N3XL` e `ip a`) | Verificado |
+| 7 | `captura-07-grafica-codigo.png` | `g04b-grafica` (hostname y código `YD04-N3XL`) | Verificado |
