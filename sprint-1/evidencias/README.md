@@ -35,7 +35,7 @@ echo "YD04-N3XL" > ~/codigo_sprint1.txt
 date && cat ~/codigo_sprint1.txt && lsblk && df -h && cat /etc/fstab
 ```
 
-![Particiones g04b-consola](./captura-01-particiones-consola.png)
+![Particiones g04b-consola](./captura-01-consola-particiones.png)
 
 ---
 
@@ -56,7 +56,7 @@ Versiones verificadas en `g04b-consola`:
 * `git version 2.52.1`
 * `GNU Wget 1.21.1`
 
-![Herramientas g04b-consola](./captura-02-herramientas-consola.png)
+![Herramientas g04b-consola](./captura-02-consola-herramientas.png)
 
 ---
 
@@ -79,7 +79,7 @@ echo "YD04-N3XL" > ~/codigo_sprint1.txt
 date && hostname && cat ~/codigo_sprint1.txt && cat /etc/fstab && ip a
 ```
 
-![fstab y red g04b-grafica](./captura-03-particiones-grafica.png)
+![fstab y red g04b-grafica](./captura-03-grafica-fstab-red.png)
 
 ---
 
@@ -103,7 +103,7 @@ ssh juliancruz@192.168.56.20
 
 Ambas pruebas completaron con `4 packets transmitted, 4 received, 0% packet loss`.
 
-![Ping cruzado y SSH](./captura-04-gnome-herramientas.png)
+![Ping cruzado y SSH](./captura-04-ping-cruzado-ssh.png)
 
 ---
 
@@ -111,4 +111,16 @@ Ambas pruebas completaron con `4 packets transmitted, 4 received, 0% packet loss
 
 Registro de las instantáneas base (`instalacion-limpia`) tomadas en VirtualBox para `g04b-consola` y `g04b-grafica` tras validar red, almacenamiento, SSH y herramientas base:
 
-![Instantáneas instalacion-limpia](./captura-05-ping-ssh.png)
+![Instantáneas instalacion-limpia](./captura-05-instantaneas-instalacion-limpia.png)
+
+---
+
+## Ficha de Entrega y Verificación de Evidencias
+
+| Punto | Archivo de evidencia | VM / Alcance | Estado |
+|---|---|---|---|
+| 1 | `captura-01-consola-particiones.png` | `g04b-consola` (`lsblk`, `df -h`, `/etc/fstab`, `codigo_sprint1.txt`) | Verificado |
+| 2 | `captura-02-consola-herramientas.png` | `g04b-consola` (`dnf`: `make`, `rsync`, `curl`, `git`, `wget` e `ip a`) | Verificado |
+| 3 | `captura-03-grafica-fstab-red.png` | `g04b-grafica` (`hostname`, `/etc/fstab`, `ip a` y `codigo_sprint1.txt`) | Verificado |
+| 4 | `captura-04-ping-cruzado-ssh.png` | Conectividad cruzada `ping -c 4` y SSH (`192.168.56.101` <-> `192.168.56.20`) | Verificado |
+| 5 | `captura-05-instantaneas-instalacion-limpia.png` | Instantáneas `instalacion-limpia` en VirtualBox (`g04b-consola` y `g04b-grafica`) | Verificado |
