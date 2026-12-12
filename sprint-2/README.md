@@ -5,7 +5,7 @@
 **Grupo:** 04B  
 **Integrantes:**
 - Julián Andrés Cruz García (Código: 2460376)
-- Laura Caicedo (Código: 2460388)
+- Laura sofia Caicedo Ramirez (Código: 2460388)
 
 **Código de verificación:** `YD04-YSBM`
 
