@@ -1,5 +1,6 @@
 # Sprint 2 — Administración de Usuarios, Seguridad, Redes y Automatización en Linux
-
+- **Código de control Sprint 2:** `YD04-YSBM`
+- **Video demostración (YouTube):** https://youtu.be/2VWZv_neE_s
 **Curso:** Sistemas Operativos (750001C) — Universidad del Valle  
 **Grupo:** 04B  
 **Integrantes:**
