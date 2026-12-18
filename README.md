@@ -56,7 +56,7 @@ Montar y administrar dos máquinas virtuales Linux en VirtualBox (una con entorn
 ## 6. Conclusiones Individuales
 
 - **Julián Andrés Cruz García:**  
-  [COMPLETAR POR JULIÁN (4 a 6 líneas): qué aprendió durante el proyecto, una dificultad técnica que encontró con su solución y qué haría distinto.]
+  En este proyecto aprendí a montar y conectar dos máquinas virtuales con distribuciones distintas (Debian y AlmaLinux), a crear mi propia imagen de contenedor en Rocky Linux mediante un `Dockerfile` con usuario sin privilegios, publicarla en Docker Hub y desplegarla con réplicas en Kubernetes usando Minikube. Una dificultad importante que tuve fue en el Sprint 3 al trabajar en la consola de VirtualBox: el archivo `deployment.yaml` falló por un carácter `Tab` en la indentación y además venció el token temporal de `docker login` al intentar hacer `docker pull`; lo solucioné corrigiendo los espacios en `nano` y ejecutando `docker logout` para descargar la imagen de forma pública. Si volviera a empezar el proyecto, tomaría una instantánea al finalizar cada sprint para no perder configuraciones previas y usaría conexión SSH desde el principio para editar los archivos con mayor comodidad y menos errores de digitación.
 
 - **Laura Caicedo:**  
   [COMPLETAR POR LAURA (4 a 6 líneas): qué aprendió durante el proyecto, una dificultad técnica que encontró con su solución y qué haría distinto.]
