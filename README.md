@@ -67,7 +67,6 @@ Montar y administrar dos máquinas virtuales Linux en VirtualBox (una con entorn
 
 Durante el desarrollo del proyecto se utilizó asistencia de inteligencia artificial únicamente como herramienta de apoyo para:
 - Consultar comandos equivalentes entre distribuciones (Debian, AlmaLinux 9.9 y Rocky Linux 9) y revisar errores puntuales de ejecución (como el conflicto `curl` / `curl-minimal` en `dnf`, tabulaciones en archivos YAML y renovación de sesión en `docker login`).
-- Estructurar las plantillas en Markdown del sitio web para su publicación en GitHub Pages.
 
 Todas las máquinas virtuales, configuraciones, scripts, imágenes, despliegues en Kubernetes, capturas de terminal con `date` y videos de sustentación fueron ejecutados y verificados directamente por los integrantes del Grupo 04B.
 
