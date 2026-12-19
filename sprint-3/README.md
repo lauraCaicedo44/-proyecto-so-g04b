@@ -6,7 +6,7 @@
 **Código de verificación:** `YD04-2UHT` (`~/codigo_sprint3.txt` en `g04b-consola` y `g04b-grafica`)  
 **Entorno principal:** `g04b-consola` (AlmaLinux 9.9, 3 GB RAM, 2 CPU)  
 **Imagen publicada en Docker Hub:** [`juliancruz7/g04b-rocky:1.0`](https://hub.docker.com/r/juliancruz7/g04b-rocky)  
-**Video de sustentación (máx. 5 min):** [COMPLETAR: pegar enlace de YouTube público o no listado]
+**Video de sustentación (máx. 5 min):** 
 
 ---
 
